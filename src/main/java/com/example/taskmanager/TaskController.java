@@ -53,4 +53,11 @@ public class TaskController {
 		
 		return "redirect:/tasks";
 	}
+	
+	// タスクを削除
+	@PostMapping("/tasks/{id}/delete")
+	public String deleteTask(@PathVariable Long id) {
+		taskService.deleteById(id);
+		return "redirect:/tasks";
+	}
 }
