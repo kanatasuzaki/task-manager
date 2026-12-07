@@ -14,6 +14,10 @@
 			<span th:unless="${task.completed}">(未完了)</span>
 			
 			<a th:href="@{/tasks/{id}/edit(id=${task.id})}">編集</a>
+			
+			<form th:action="@{tasks/{id}/delete(id=${task.id})}" method="post">
+				<button type="submit">削除</button>
+			</form>
 		</li>
 	</ul>
 	<h2>新しいタスクを登録</h2>
