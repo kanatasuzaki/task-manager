@@ -12,6 +12,8 @@
 			<span th:text="${task.title}">タスク名</span>
 			<span th:if="${task.completed}">(完了)</span>
 			<span th:unless="${task.completed}">(未完了)</span>
+			
+			<a th:href="@{/tasks/{id}/edit(id=${task.id})}">編集</a>
 		</li>
 	</ul>
 	<h2>新しいタスクを登録</h2>

@@ -2,6 +2,7 @@ package com.example.taskmanager;
 
 import java.util.List;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import org.springframework.stereotype.Controller;
@@ -24,10 +25,32 @@ public class TaskController {
 		model.addAttribute("tasks", tasks);
 		return "tasks";
 	}
+	
+	// 編集画面を開く
+	@GetMapping("/tasks/{id}/edit")
+	public String editTask(@PathVariable Long id, Model model) {
+		Task task = taskService.findById(id);
+		model.addAttribute("task", task);
+		return "task-edit";
+	}
+	
 	// タスクを登録
 	@PostMapping("/tasks")
 	public String createTask(@ModelAttribute Task task) {
 		taskService.save(task);
+		return "redirect:/tasks";
+	}
+	
+	// タスクを更新
+	@PostMapping("/tasks/{id}")
+	public String updateTask(@PathVariable Long id, @ModelAttribute Task formTask) {
+		Task task = taskService.findById(id);
+		
+		task.setTitle(formTask.getTitle());	// 新しいタスク名を登録
+		task.setDescription(formTask.getDescription());	// 新しい説明文を登録
+		
+		taskService.save(task);	// DBの更新
+		
 		return "redirect:/tasks";
 	}
 }

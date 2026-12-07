@@ -18,6 +18,12 @@ public class TaskService {
 		return taskRepository.findAll();
 	}
 	
+	// 閲覧機能(ID指定されたタスクを取得)
+	public Task findById(Long id) {
+		return taskRepository.findById(id)
+				.orElseThrow(() -> new IllegalArgumentException("指定されたタスクが見つかりません"));
+	}
+	
 	// 保存機能(タスクの保存)
 	public Task save(Task task) {
         return taskRepository.save(task);
