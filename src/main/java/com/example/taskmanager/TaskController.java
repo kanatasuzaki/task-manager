@@ -60,4 +60,11 @@ public class TaskController {
 		taskService.deleteById(id);
 		return "redirect:/tasks";
 	}
+	
+	// 完了状態の切り替え
+	@PostMapping("/tasks/{id}/toggle")
+	public String tggleCompleted(@PathVariable Long id) {
+		taskService.toggleCompleted(id);
+		return "redirect:/tasks";
+	}
 }
