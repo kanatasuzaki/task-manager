@@ -33,4 +33,11 @@ public class TaskService {
 	public void deleteById(Long id) {
         taskRepository.deleteById(id);
     }
+	
+	// 完了状態切り替え機能
+	public void toggleCompleted(Long id) {
+		Task task = findById(id);	// タスク取得
+		task.setCompleted(!task.isCompleted());	// 状態切り替え
+		taskRepository.save(task);	// 保存
+	}
 }

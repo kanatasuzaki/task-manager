@@ -13,6 +13,12 @@
 			<span th:if="${task.completed}">(完了)</span>
 			<span th:unless="${task.completed}">(未完了)</span>
 			
+			<form th:action="@{/tasks/{id}/toggle(id=${task.id})}" method="post">
+			    <button type="submit"
+			            th:text="${task.completed} ? '未完了に戻す' : '完了にする'">
+			    </button>
+			</form>
+			
 			<a th:href="@{/tasks/{id}/edit(id=${task.id})}">編集</a>
 			
 			<form th:action="@{tasks/{id}/delete(id=${task.id})}" method="post">
