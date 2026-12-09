@@ -10,6 +10,17 @@
 	<h2>タスクを検索</h2>
 	
 	<form th:action="@{/tasks}" method="get">
+		<select name="status">
+		    <option value="all"
+		            th:selected="${status == 'all'}">すべて</option>
+		
+		    <option value="completed"
+		            th:selected="${status == 'completed'}">完了</option>
+		
+		    <option value="incomplete"
+		            th:selected="${status == 'incomplete'}">未完了</option>
+		</select>
+		
 		<input type="text" name="keyword" placeholder="タスク名を入力" th:value="${keyword}">
 		<button type="submit">検索</button>
 		<a th:href="@{/tasks}">検索解除</a>

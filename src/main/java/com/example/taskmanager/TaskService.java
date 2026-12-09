@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class TaskService {
 	private final TaskRepository taskRepository; // タスクリポジトリ
+	private final Sort sort = Sort.by(Sort.Direction.ASC, "id");
 	
 	// リポジトリの利用を宣言
 	public TaskService(TaskRepository taskRepository) {
@@ -16,9 +17,7 @@ public class TaskService {
 	
 	// 閲覧機能(タスク一覧取得)、ID昇順に統一
 	public List<Task> findAll(){
-		return taskRepository.findAll(
-				Sort.by(Sort.Direction.ASC, "id")
-				);
+		return taskRepository.findAll(sort);
 	}
 	
 	// 閲覧機能(ID指定されたタスクを取得)
@@ -45,7 +44,34 @@ public class TaskService {
 	}
 	
 	// タスク検索機能
-	public List<Task> searchByTitle(String title){
-		return taskRepository.findByTitleContaining(title);
+	public List<Task> searchTask(String title, String status) {
+		switch(status) {
+			case "all":
+				if(title.isBlank()) {
+					// ステータスすべて且つ検索ワードなし
+					return this.findAll();
+				} else {
+					// ステータスすべて且つ検索ワードあり
+					return taskRepository.findByTitleContaining(title, sort);
+				}
+			case "completed":
+				if(title.isBlank()) {
+					// ステータス完了且つ検索ワードなし
+					return taskRepository.findByCompletedTrue(sort);
+				} else {
+					// ステータス完了且つ検索ワードあり
+					return taskRepository.findByTitleContainingAndCompletedTrue(title, sort);
+				}
+			case "incomplete":
+				if(title.isBlank()) {
+					// ステータス未完了且つ検索ワードなし
+					return taskRepository.findByCompletedFalse(sort);
+				} else {
+					// ステータス未完了且つ検索ワードあり
+					return taskRepository.findByTitleContainingAndCompletedFalse(title, sort);
+				}
+		}
+		// 例外の場合すべてのタスク一覧を返す
+		return this.findAll();
 	}
 }

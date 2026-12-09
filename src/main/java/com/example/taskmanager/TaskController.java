@@ -17,25 +17,19 @@ public class TaskController {
 	public TaskController(TaskService taskService) {
 		this.taskService = taskService;
 	}
-	
+
 	// タスク一覧を表示
 	@GetMapping("/tasks")
 	public String listTasks(
-		@RequestParam(required = false, defaultValue = "") String keyword, Model model) {
+		@RequestParam(required = false, defaultValue = "") String keyword,
+		@RequestParam(required = false, defaultValue = "all") String status, Model model) {
 		
-		List<Task> tasks;	// タスクリスト
-		
-		if(keyword.isBlank()) {
-			// 検索フォームが空の場合すべてのタスクを取得
-			tasks = taskService.findAll();
-		} else {
-			// 検索フォームに任意の文字列がある場合検索したリストを取得
-			tasks = taskService.searchByTitle(keyword);
-		}
+		List<Task> tasks = taskService.searchTask(keyword, status);	// タスクリスト
 		
 		// HTMLに渡す
 		model.addAttribute("tasks", tasks);
 		model.addAttribute("keyword", keyword);
+		model.addAttribute("status", status);
 		
 		return "tasks";
 	}
