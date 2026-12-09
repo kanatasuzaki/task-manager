@@ -33,7 +33,7 @@ public class TaskController {
 			tasks = taskService.searchByTitle(keyword);
 		}
 		
-		// URLに渡す
+		// HTMLに渡す
 		model.addAttribute("tasks", tasks);
 		model.addAttribute("keyword", keyword);
 		
