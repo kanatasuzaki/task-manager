@@ -2,6 +2,7 @@ package com.example.taskmanager;
 
 import java.util.List;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -13,9 +14,11 @@ public class TaskService {
 		this.taskRepository = taskRepository;
 	}
 	
-	// 閲覧機能(タスク一覧取得)
+	// 閲覧機能(タスク一覧取得)、ID昇順に統一
 	public List<Task> findAll(){
-		return taskRepository.findAll();
+		return taskRepository.findAll(
+				Sort.by(Sort.Direction.ASC, "id")
+				);
 	}
 	
 	// 閲覧機能(ID指定されたタスクを取得)
