@@ -4,7 +4,7 @@ import java.util.List;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,9 +20,23 @@ public class TaskController {
 	
 	// タスク一覧を表示
 	@GetMapping("/tasks")
-	public String listTasks(Model model) {
-		List<Task> tasks = taskService.findAll();
+	public String listTasks(
+		@RequestParam(required = false, defaultValue = "") String keyword, Model model) {
+		
+		List<Task> tasks;	// タスクリスト
+		
+		if(keyword.isBlank()) {
+			// 検索フォームが空の場合すべてのタスクを取得
+			tasks = taskService.findAll();
+		} else {
+			// 検索フォームに任意の文字列がある場合検索したリストを取得
+			tasks = taskService.searchByTitle(keyword);
+		}
+		
+		// URLに渡す
 		model.addAttribute("tasks", tasks);
+		model.addAttribute("keyword", keyword);
+		
 		return "tasks";
 	}
 	

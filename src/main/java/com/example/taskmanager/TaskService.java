@@ -40,4 +40,9 @@ public class TaskService {
 		task.setCompleted(!task.isCompleted());	// 状態切り替え
 		taskRepository.save(task);	// 保存
 	}
+	
+	// タスク検索機能
+	public List<Task> searchByTitle(String title){
+		return taskRepository.findByTitleContaining(title);
+	}
 }
