@@ -1,5 +1,7 @@
 package com.example.taskmanager;
 
+import java.time.LocalDate;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -14,6 +16,7 @@ public class Task {
 	private String title;	// タスク名
 	private String description;	// タスクの詳細
 	private boolean completed;	// 完了状態
+	private LocalDate dueDate;	// 期限日
 	
 	// コンストラクタ
 	public Task() {
@@ -46,5 +49,13 @@ public class Task {
 
 	public void setCompleted(boolean completed) {
 	    this.completed = completed;
+	}
+	
+	public LocalDate getDueDate() {
+		return dueDate;
+	}
+	
+	public void setDueDate(LocalDate dueDate) {
+		this.dueDate = dueDate;
 	}
 }
