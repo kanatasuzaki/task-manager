@@ -17,6 +17,7 @@ public class Task {
 	private String description;	// タスクの詳細
 	private boolean completed;	// 完了状態
 	private LocalDate dueDate;	// 期限日
+	private String priority;	// 優先度
 	
 	// コンストラクタ
 	public Task() {
@@ -57,5 +58,13 @@ public class Task {
 	
 	public void setDueDate(LocalDate dueDate) {
 		this.dueDate = dueDate;
+	}
+	
+	public String getPriority() {
+		return priority;
+	}
+	
+	public void setPriority(String priority) {
+		this.priority = priority;
 	}
 }

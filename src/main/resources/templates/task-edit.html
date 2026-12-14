@@ -25,6 +25,15 @@
 			<input type="date" id="dueDate" th:field="*{dueDate}">
 		</div>
 		
+		<div>
+			<label for="priority">優先度:</label>
+			<select id="priority" th:field="*{priority}">
+				<option value="high">高</option>
+				<option value="medium">中</option>
+				<option value="low">低</option>
+			</select>
+		</div>
+		
 		<button type="submit">更新</button>
 	</form>
 	<a th:href="@{/tasks}">一覧に戻る</a>

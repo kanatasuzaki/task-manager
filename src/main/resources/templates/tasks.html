@@ -32,6 +32,12 @@
 			<span th:text="${task.description}">説明</span>
 			<span th:if="${task.dueDate != null}" th:text="${task.dueDate}">期限日</span>
 			<span th:unless="${task.dueDate != null}">(期限日未設定)</span>
+			<span th:switch="${task.priority}">優先度
+			    <span th:case="'high'">高</span>
+			    <span th:case="'medium'">中</span>
+			    <span th:case="'low'">低</span>
+			    <span th:case="*">未設定</span>
+			</span>
 			<span th:if="${task.completed}">(完了)</span>
 			<span th:unless="${task.completed}">(未完了)</span>
 			
@@ -64,6 +70,15 @@
 	    <div>
 	    	<label for="dueDate">期限日:</label>
 	    	<input type="date" id="dueDate" name="dueDate">
+	    </div>
+	    
+	    <div>
+	    	<label for="priority">優先度:</label>
+	    	<select id="priority" name="priority">
+	    		<option value="high">高</option>
+	    		<option value="medium" selected>中</option>
+	    		<option value="low">低</option>
+	    	</select>
 	    </div>
 	
 	    <button type="submit">登録</button>
