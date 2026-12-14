@@ -57,6 +57,7 @@ public class TaskController {
 		task.setTitle(formTask.getTitle());	// 新しいタスク名を登録
 		task.setDescription(formTask.getDescription());	// 新しい説明文を登録
 		task.setDueDate(formTask.getDueDate());	// 新しい期限日を登録
+		task.setPriority(formTask.getPriority());	// 新しい優先度を登録
 		
 		taskService.save(task);	// DBの更新
 		
