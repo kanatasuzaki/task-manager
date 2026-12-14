@@ -29,6 +29,9 @@
 	<ul>
 		<li th:each="task : ${tasks}">
 			<span th:text="${task.title}">タスク名</span>
+			<span th:text="${task.description}">説明</span>
+			<span th:if="${task.dueDate != null}" th:text="${task.dueDate}">期限日</span>
+			<span th:unless="${task.dueDate != null}">(期限日未設定)</span>
 			<span th:if="${task.completed}">(完了)</span>
 			<span th:unless="${task.completed}">(未完了)</span>
 			
@@ -49,13 +52,18 @@
 
 	<form th:action="@{/tasks}" method="post">
 	    <div>
-	        <label>タスク名：</label>
-	        <input type="text" name="title" required>
+	        <label for="title">タスク名：</label>
+	        <input type="text" id="title" name="title" required>
 	    </div>
 	
 	    <div>
-	        <label>説明：</label>
-	        <textarea name="description"></textarea>
+	        <label for="description">説明：</label>
+	        <textarea id="description" name="description"></textarea>
+	    </div>
+	    
+	    <div>
+	    	<label for="dueDate">期限日:</label>
+	    	<input type="date" id="dueDate" name="dueDate">
 	    </div>
 	
 	    <button type="submit">登録</button>
