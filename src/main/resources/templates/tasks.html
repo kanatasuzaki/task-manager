@@ -42,18 +42,47 @@
 			<span th:unless="${task.completed}">(未完了)</span>
 			
 			<form th:action="@{/tasks/{id}/toggle(id=${task.id})}" method="post">
+				
+				<input type="hidden" name="page" th:value="${taskPage.number}">
+				<input type="hidden" name="keyword" th:value="${keyword}">
+				<input type="hidden" name="status" th:value="${status}">
+				
 			    <button type="submit"
 			            th:text="${task.completed} ? '未完了に戻す' : '完了にする'">
 			    </button>
 			</form>
 			
-			<a th:href="@{/tasks/{id}/edit(id=${task.id})}">編集</a>
+			<a th:href="@{/tasks/{id}/edit(id=${task.id}, page=${taskPage.number}, keyword=${keyword}, status=${status})}">編集</a>
 			
 			<form th:action="@{tasks/{id}/delete(id=${task.id})}" method="post">
+				<input type="hidden" name="page" th:value="${taskPage.number}">
+				<input type="hidden" name="keyword" th:value="${keyword}">
+				<input type="hidden" name="status" th:value="${status}">
 				<button type="submit">削除</button>
 			</form>
 		</li>
 	</ul>
+	
+	<div>
+	    <a th:if="${taskPage.hasPrevious()}"
+	       th:href="@{/tasks(page=${taskPage.number - 1}, keyword=${keyword}, status=${status})}">
+	        前へ
+	    </a>
+	
+	    <span th:if="${taskPage.totalPages > 0}">
+	        <span th:text="${taskPage.number + 1}"></span>
+	        /
+	        <span th:text="${taskPage.totalPages}"></span>
+	    </span>
+	
+	    <span th:unless="${taskPage.totalPages > 0}">0 / 0</span>
+	
+	    <a th:if="${taskPage.hasNext()}"
+	       th:href="@{/tasks(page=${taskPage.number + 1}, keyword=${keyword}, status=${status})}">
+	        次へ
+	    </a>
+	</div>
+	
 	<h2>新しいタスクを登録</h2>
 
 	<form th:action="@{/tasks}" method="post">
