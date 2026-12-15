@@ -33,9 +33,12 @@
 				<option value="low">低</option>
 			</select>
 		</div>
+		<input type="hidden" name="page" th:value="${page}">
+		<input type="hidden" name="keyword" th:value="${keyword}">
+		<input type="hidden" name="status" th:value="${status}">
 		
 		<button type="submit">更新</button>
 	</form>
-	<a th:href="@{/tasks}">一覧に戻る</a>
+	<a th:href="@{/tasks(page=${page}, keyword=${keyword}, status=${status})}">一覧に戻る</a>
 </body>
 </html>

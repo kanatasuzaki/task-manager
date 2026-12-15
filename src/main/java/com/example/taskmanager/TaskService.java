@@ -1,6 +1,9 @@
 package com.example.taskmanager;
 
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -15,10 +18,11 @@ public class TaskService {
 		this.taskRepository = taskRepository;
 	}
 	
-	// 閲覧機能(タスク一覧取得)、ID昇順に統一
+/*	// 閲覧機能(タスク一覧取得)、ID昇順に統一(#19の変更により不要になった)
 	public List<Task> findAll(){
 		return taskRepository.findAll(sort);
 	}
+*/
 	
 	// 閲覧機能(ID指定されたタスクを取得)
 	public Task findById(Long id) {
@@ -44,34 +48,37 @@ public class TaskService {
 	}
 	
 	// タスク検索機能
-	public List<Task> searchTask(String title, String status) {
+	public Page<Task> searchTask(String title, String status, int page) {
+		
+		// 1ページ当たり10件、ID昇順で取得
+		Pageable pageable = PageRequest.of(page, 10, sort);
 		switch(status) {
 			case "all":
 				if(title.isBlank()) {
 					// ステータスすべて且つ検索ワードなし
-					return this.findAll();
+					return taskRepository.findAll(pageable);
 				} else {
 					// ステータスすべて且つ検索ワードあり
-					return taskRepository.findByTitleContaining(title, sort);
+					return taskRepository.findByTitleContaining(title, pageable);
 				}
 			case "completed":
 				if(title.isBlank()) {
 					// ステータス完了且つ検索ワードなし
-					return taskRepository.findByCompletedTrue(sort);
+					return taskRepository.findByCompletedTrue(pageable);
 				} else {
 					// ステータス完了且つ検索ワードあり
-					return taskRepository.findByTitleContainingAndCompletedTrue(title, sort);
+					return taskRepository.findByTitleContainingAndCompletedTrue(title, pageable);
 				}
 			case "incomplete":
 				if(title.isBlank()) {
 					// ステータス未完了且つ検索ワードなし
-					return taskRepository.findByCompletedFalse(sort);
+					return taskRepository.findByCompletedFalse(pageable);
 				} else {
 					// ステータス未完了且つ検索ワードあり
-					return taskRepository.findByTitleContainingAndCompletedFalse(title, sort);
+					return taskRepository.findByTitleContainingAndCompletedFalse(title, pageable);
 				}
 		}
 		// 例外の場合すべてのタスク一覧を返す
-		return this.findAll();
+		return taskRepository.findAll(pageable);
 	}
 }
