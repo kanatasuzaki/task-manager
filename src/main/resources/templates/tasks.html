@@ -3,10 +3,30 @@
 <head>
 	<meta charset="UTF-8">
 	<title>タスク一覧</title>
+	<style>
+    	.incomplete-task {
+        	background-color: lightyellow;
+	    }
+	    .highlight {
+	    	background-color: lightblue;
+		}
+	</style>
 </head>
+
 <body>
+	<!--  JavaScript学習用 script.jsにて使用した部分  -->
+<!-- 	<h1 id="page-title">タスク一覧</h1>
+	<button id="change-button">見出しを変更</button>
+	<p id="message">これはJavaScriptで表示・非表示を切り替える文章です。</p>
+	<button id="toggle-button">文章を隠す</button>
+
+	<div>
+	    <input type="text" id="task-input" placeholder="タスク名を入力">
+	    <button id="add-button">入力内容を確認</button>
+	    <p id="result"></p>
+	</div>
+-->
 	<h1>タスク一覧</h1>
-	
 	<h2>タスクを検索</h2>
 	
 	<form th:action="@{/tasks}" method="get">
@@ -26,8 +46,23 @@
 		<a th:href="@{/tasks}">検索解除</a>
 	</form>
 	
-	<ul>
-		<li th:each="task : ${tasks}">
+	<div>
+	    <button id="show-all">すべて表示</button>
+	    <button id="show-completed">完了のみ</button>
+	    <button id="show-incomplete">未完了のみ</button>
+	</div>
+	
+	<ul id="task-list">
+		<p id="task-count"></p>
+		<p id="completed-count"></p>
+		<p id="incomplete-count"></p>
+		
+<!-- 背景色切り替え学習用
+		<button id="toggle-button">背景色を切り替える</button>
+		<p id="toggle-target">この文章の背景色が変わります。</p>
+-->	
+
+		<li th:each="task : ${tasks}" class="task-item">
 			<span th:text="${task.title}">タスク名</span>
 			<span th:text="${task.description}">説明</span>
 			<span th:if="${task.dueDate != null}" th:text="${task.dueDate}">期限日</span>
@@ -38,7 +73,7 @@
 			    <span th:case="'low'">低</span>
 			    <span th:case="*">未設定</span>
 			</span>
-			<span th:if="${task.completed}">(完了)</span>
+			<span th:if="${task.completed}" class="completed-label">(完了)</span>
 			<span th:unless="${task.completed}">(未完了)</span>
 			
 			<form th:action="@{/tasks/{id}/toggle(id=${task.id})}" method="post">
@@ -83,6 +118,12 @@
 	    </a>
 	</div>
 	
+	<div>
+	    <h3>JavaScriptでタスクを追加</h3>
+	    <input type="text" id="js-task-input" placeholder="タスク名を入力">
+	    <button type="button" id="js-task-add">追加</button>
+	</div>
+	
 	<h2>新しいタスクを登録</h2>
 
 	<form th:action="@{/tasks}" method="post">
@@ -112,5 +153,7 @@
 	
 	    <button type="submit">登録</button>
 	</form>
+	<!-- <script th:src="@{/js/script.js}"></script> -->
+	<script th:src="@{/js/task-manager.js}"></script>
 </body>
 </html>
